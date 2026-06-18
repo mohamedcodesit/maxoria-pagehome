@@ -1,0 +1,427 @@
+/* ============================================
+   RESET GENERALE
+   Rimuove margini/padding di default del browser
+   e applica il box-sizing a tutti gli elementi
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+
+/* ============================================
+   BODY / SFONDO PAGINA
+   Solo colore di base; la foto ora è solo sull'hero
+   ============================================ */
+body {
+    min-height: 100vh;
+    background-color: #1a0a00;
+    
+}
+
+
+/* ============================================
+   NAVBAR (barra di navigazione)
+   Grid a 3 colonne: logo (sinistra) | menu (centro) | login (destra)
+   ============================================ */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 22px 60px;
+}
+
+/* Logo "MAXORIA" a sinistra */
+nav .logo {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+/* Lettera "O" del logo in arancione */
+nav .logo-o {
+    color: rgb(255, 147, 7);
+}
+
+/* Contenitore del menu centrale (pillola con effetto vetro/glass) */
+nav .navbar {
+    list-style: none;
+    display: flex;
+    gap: 0;
+    background: rgba(255, 255, 255, 0.087);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 50px;
+    padding: 6px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    grid-column: 2;
+    /* lo mette nella colonna centrale del grid */
+}
+
+/* Link dentro il menu centrale */
+nav .navbar li a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 20px;
+    border-radius: 50px;
+    display: block;
+    transition: 0.3s, color 0.3s;
+}
+
+/* Effetto al passaggio del mouse sui link del menu */
+nav .navbar li a:hover {
+    background: rgba(255, 255, 255, 0.9);
+    color: black;
+}
+
+
+/* ============================================
+   BOTTONE LOGIN (a destra della navbar)
+   Con icona utente + animazione di riempimento al hover
+   ============================================ */
+nav .btn-login {
+    grid-column: 3;
+    /* lo mette nella colonna destra del grid */
+    justify-self: end;
+    /* lo allinea tutto a destra */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    position: relative;
+    transition: border-color 0.7s, background 0.3s;
+}
+
+/* Sfondo bianco che scorre da sinistra al hover (effetto "riempimento") */
+nav .btn-login::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: white;
+    transform: translateX(-100%);
+    transition: transform 0.35s ease;
+    z-index: 0;
+}
+
+nav .btn-login:hover::before {
+    transform: translateX(0);
+}
+
+/* Testo e icona stanno sopra lo sfondo animato (z-index 1) */
+nav .btn-login span,
+nav .btn-login .login-icon {
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s, transform 0.3s;
+}
+
+/* Al hover, testo e icona diventano neri (per contrastare lo sfondo bianco) */
+nav .btn-login:hover span,
+nav .btn-login:hover .login-icon {
+    color: black;
+}
+
+/* Icona utente */
+nav .btn-login .login-icon {
+    width: 17px;
+    height: 17px;
+    transition: transform 0.3s ease;
+}
+
+/* Al hover, l'icona ruota leggermente e si ingrandisce un po' */
+nav .btn-login:hover .login-icon {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+
+/* ============================================
+   HERO (sezione principale a schermo intero)
+   Ora la foto di sfondo è qui, non sul body
+   Contenuto allineato in basso alla pagina
+   ============================================ */
+.hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    /* spinge il contenuto in basso */
+    padding: 0 60px 90px 60px;
+
+    background-image: url("background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Overlay scuro sopra la foto, confinato dentro l'hero
+   (più scuro in alto/basso, più chiaro al centro,
+   per far leggere meglio il testo bianco) */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.45) 0%,
+            rgba(0, 0, 0, 0.15) 40%,
+            rgba(0, 0, 0, 0.55) 100%);
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    /* sta sopra l'overlay scuro */
+    color: white;
+}
+
+
+/* ============================================
+   TITOLO (h1)
+   Gradient animato (arancione/bianco che scorre)
+   + animazione di entrata da sinistra
+   ============================================ */
+.hero-content h1 {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 22px;
+
+    /* Gradient di colore applicato al testo */
+    background: linear-gradient(90deg,
+            rgb(255, 147, 7) 0%,
+            #ffffff 25%,
+            rgb(255, 147, 7) 50%,
+            #ffffff 75%,
+            rgb(255, 147, 7) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* rende visibile solo il gradient, non un colore pieno */
+
+    /* Stato iniziale per l'animazione di entrata da sinistra */
+    opacity: 0;
+    transform: translateX(-60px);
+
+    /* Applica entrambe le animazioni insieme */
+    animation:
+        slideInLeft 0.9s ease-out forwards,
+        /* entrata da sinistra (una volta) */
+        shine 6s linear infinite;
+    /* scorrimento colore (continuo) */
+}
+
+/* Animazione: il titolo entra da sinistra diventando visibile */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animazione: il gradient scorre dentro il testo all'infinito */
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+
+/* ============================================
+   PARAGRAFO descrittivo sotto il titolo
+   ============================================ */
+.hero-content p {
+    font-size: 19px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.82);
+    margin-bottom: 36px;
+}
+
+
+/* ============================================
+   BOTTONI CTA ("Inizia Ora" / "Scopri di Più")
+   ============================================ */
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Stile base condiviso da entrambi i bottoni */
+.btn,
+.btn-secondary {
+    display: inline-block;
+    text-decoration: none;
+    padding: 14px 36px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+/* Bottone primario "Inizia Ora" — sfondo arancione pieno */
+.btn {
+    background-color: rgb(230, 124, 2);
+    color: white;
+    border: 2px solid rgb(230, 124, 2);
+}
+
+.btn:hover {
+    background-color: rgb(196, 103, 3);
+    border-color: rgb(196, 103, 3);
+}
+
+/* Bottone secondario "Scopri di Più" — solo contorno bianco */
+.btn-secondary {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: white;
+    color: black;
+}
+
+
+/* ============================================
+   ANIMAZIONE GENERICA (riutilizzabile)
+   Usata per far apparire paragrafo e bottoni
+   con effetto sfocato che sale dal basso
+   Si applica con class="animate-in" nell'HTML
+   ============================================ */
+@keyframes fadeBlurUp {
+    from {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+.animate-in {
+    opacity: 0;
+    animation: fadeBlurUp 1s ease-out forwards;
+}
+
+@media (max-width: 800px) {
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        position: relative;
+    }
+
+    .hero-content {
+        position: absolute;
+        top: 700px;
+    }
+
+    .hero-content h1 {
+        font-size: 35px;
+        line-height: 1.2;
+    }
+
+    .hero-content p {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .btn,
+    .btn-secondary {
+        padding: 8px 16px;
+        font-size: 16px;
+        position: relative;
+        left: 50px;
+    }
+
+    nav {
+        grid-template-columns: 1fr auto 1fr;
+        grid-template-rows: auto auto;
+        row-gap: 10px;
+        padding: 10px;
+    }
+
+    nav .logo {
+        grid-row: 1;
+        grid-column: 2;
+        justify-self: center;
+    }
+
+    nav .btn-login {
+        grid-row: 1;
+        grid-column: 3;
+        justify-self: end;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        background: rgba(255, 255, 255, 0.05);
+        position: relative;
+        top:45px;
+        right: 20px;
+    }
+
+    nav .btn-login span {
+        display: none;
+    }
+
+    nav .btn-login .login-icon {
+        width: 15px;
+        height: 15px;
+    }
+
+    nav .navbar {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        /* occupa tutta la larghezza, dalla colonna 1 alla fine */
+        justify-self: center;
+        padding: 4px 6px;
+    }
+
+    nav .navbar li a {
+        padding: 6px 14px;
+        font-size: 13px;
+    }
+
+}
